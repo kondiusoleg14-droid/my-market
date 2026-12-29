@@ -1,0 +1,31 @@
+{
+  "apps": [
+    {
+      "name": "Orbis",
+      "package": "ЗАМЕНИ.orbis",
+      "versionCode": 1,
+      "version": "1.0",
+      "about": "Браузер",
+      "news": "",
+      "apk": "https://github.com/USER/REPO/releases/download/TAG/orbis.apk"
+    },
+    {
+      "name": "VPN Hub",
+      "package": "ЗАМЕНИ.vpnhub",
+      "versionCode": 1,
+      "version": "1.0",
+      "about": "VPN-утилита",
+      "news": "",
+      "apk": "https://github.com/USER/REPO/releases/download/TAG/vpnhub.apk"
+    },
+    {
+      "name": "Голосовой ввод",
+      "package": "ЗАМЕНИ.voice",
+      "versionCode": 1,
+      "version": "1.0",
+      "about": "Диктовка текста",
+      "news": "",
+      "apk": "https://github.com/USER/REPO/releases/download/TAG/voice.apk"
+    }
+  ]
+}

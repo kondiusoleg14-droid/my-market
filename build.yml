@@ -1,0 +1,25 @@
+name: build
+on:
+  push:
+    paths-ignore: ['catalog.json', '**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - run: echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > key.p12
+      - run: gradle assembleRelease
+        env:
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+      - run: |
+          cp app/build/outputs/apk/release/app-release.apk market.apk
+          gh release create market-$GITHUB_RUN_NUMBER market.apk --title "Мой Маркет 1.$GITHUB_RUN_NUMBER" --notes "Сборка"
+        env:
+          GH_TOKEN: ${{ github.token }}
